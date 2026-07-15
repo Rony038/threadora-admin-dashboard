@@ -1,0 +1,124 @@
+<div class="page-header">
+  <div>
+    <div class="eyebrow">OVERVIEW</div>
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="date-range">
+    <div class="field-inline">
+      <label>From</label>
+      <input type="date" [(ngModel)]="from" />
+    </div>
+    <div class="field-inline">
+      <label>To</label>
+      <input type="date" [(ngModel)]="to" />
+    </div>
+    <button class="btn btn-primary btn-sm" (click)="applyDateRange()">Apply</button>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="state-message">Loading dashboard…</div>
+} @else {
+  <!-- Summary cards -->
+  @if (summary(); as s) {
+    <div class="stat-grid">
+      <div class="panel stat-card">
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value mono">৳{{ s.totalRevenue | number: '1.0-2' }}</div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value mono">{{ s.totalOrders }}</div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-label">Items Sold</div>
+        <div class="stat-value mono">{{ s.totalItemsSold }}</div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-label">Avg Order Value</div>
+        <div class="stat-value mono">৳{{ s.averageOrderValue | number: '1.0-2' }}</div>
+      </div>
+    </div>
+  }
+
+  <div class="dashboard-grid">
+    <!-- Revenue chart -->
+    <div class="panel chart-panel">
+      <div class="panel-title">Daily revenue</div>
+      @if (chartBars().length === 0) {
+        <div class="state-message small">No sales in this range yet.</div>
+      } @else {
+        <div class="bar-chart">
+          @for (bar of chartBars(); track bar.date) {
+            <div class="bar-col" [title]="bar.label + ': \u09f3' + bar.revenue">
+              <div class="bar" [style.height.px]="bar.heightPx"></div>
+              <div class="bar-label">{{ bar.label }}</div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Low stock alerts -->
+    <div class="panel">
+      <div class="panel-title">Low stock alerts</div>
+      @if (lowStock().length === 0) {
+        <div class="state-message small">Everything is well stocked.</div>
+      } @else {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Variant</th>
+              <th>Available</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of lowStock(); track item.variantId) {
+              <tr>
+                <td>
+                  <a [routerLink]="['/products', item.productId, 'edit']">{{ item.productName }}</a>
+                </td>
+                <td class="mono">{{ item.color }} / {{ item.size }}</td>
+                <td>
+                  <span class="badge" [class.badge-danger]="item.availableQuantity === 0"
+                        [class.badge-warning]="item.availableQuantity > 0">
+                    {{ item.availableQuantity }} left
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+
+  <!-- Top products -->
+  <div class="panel" style="margin-top: 24px;">
+    <div class="panel-title">Best-selling products</div>
+    @if (topProducts().length === 0) {
+      <div class="state-message small">No sales in this range yet.</div>
+    } @else {
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity sold</th>
+            <th>Revenue</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of topProducts(); track p.productId) {
+            <tr>
+              <td><a [routerLink]="['/products', p.productId, 'edit']">{{ p.productName }}</a></td>
+              <td class="mono">{{ p.quantitySold }}</td>
+              <td class="mono">৳{{ p.revenue | number: '1.0-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+}

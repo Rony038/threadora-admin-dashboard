@@ -1,0 +1,146 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.state-message {
+  color: var(--muted);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.variants-editor {
+  margin: 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+}
+
+.variant-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr 0.8fr 0.9fr auto;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.variant-row input {
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.form-actions {
+  margin-top: 16px;
+}
+
+.section-spacing {
+  margin-top: 24px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.stock-adjust-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  background: var(--paper-dim);
+  border-radius: var(--radius);
+}
+
+.stock-adjust-row input,
+.stock-adjust-row select {
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.stock-adjust-row .note-input {
+  flex: 1;
+}
+
+.add-variant-form {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.image-tile {
+  position: relative;
+  width: 140px;
+}
+
+.image-tile img {
+  width: 140px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-light);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.primary-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+.variant-tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.62rem;
+}
+
+.upload-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+}
+
+.upload-row select {
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}

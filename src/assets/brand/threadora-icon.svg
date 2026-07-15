@@ -1,0 +1,17 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tag base: same paper card the whole site's product/auth cards use -->
+  <rect x="6" y="6" width="88" height="88" rx="16" fill="#F0ECE3"/>
+
+  <!-- punch hole, echoing the swing-tag motif used across the site -->
+  <circle cx="26" cy="26" r="6" fill="#17181C"/>
+  <circle cx="26" cy="26" r="6" fill="none" stroke="#E5E0D4" stroke-width="2"/>
+
+  <!-- the "T" in Threadora, drawn as a running stitch instead of solid type -->
+  <g stroke="#3355FF" stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="30" y1="34" x2="70" y2="34" stroke-dasharray="9 7"/>
+    <line x1="50" y1="34" x2="50" y2="78" stroke-dasharray="9 7"/>
+  </g>
+
+  <!-- needle knot at the top of the stitch -->
+  <circle cx="50" cy="34" r="3.5" fill="#3355FF"/>
+</svg>

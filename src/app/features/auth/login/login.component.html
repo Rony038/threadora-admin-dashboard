@@ -1,0 +1,37 @@
+<div class="login-shell">
+  <div class="tag-card login-card">
+    <!-- <div class="tag-stub">THREADORA BD &mdash; ADMIN ONLY</div> -->
+    <div class="login-header">
+      <img
+        src="assets/brand/threadora-logo-light-bg.svg"
+        alt="Threadora BD"
+        class="login-logo"
+      />
+      <h1 class="login-title">Admin Sign In</h1>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="form-error-banner">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <input id="email" type="email" formControlName="email" placeholder="Enter email here" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <div class="field-error">Enter a valid email address.</div>
+        }
+      </div>
+
+      <div class="field">
+        <input id="password" type="password" formControlName="password" placeholder="Enter password here" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="field-error">Password is required.</div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+        {{ loading() ? 'Signing in\u2026' : 'Sign in' }}
+      </button>
+    </form>
+  </div>
+</div>

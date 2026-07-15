@@ -1,0 +1,77 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-row input {
+  flex: 1;
+  max-width: 320px;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-family: var(--font-body);
+}
+
+.state-message {
+  color: var(--muted);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.product-name-link {
+  font-weight: 600;
+  color: var(--text-on-paper);
+}
+.product-name-link:hover {
+  color: var(--accent);
+}
+
+.style-code {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-light);
+  background: #fff;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.page-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

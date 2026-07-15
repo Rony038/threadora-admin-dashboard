@@ -1,0 +1,31 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/brand/threadora-logo-dark-bg.svg" alt="Threadora BD" routerLink="/dashboard" style="cursor: pointer;" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+        <span class="nav-dot"></span> Dashboard
+      </a>
+      <a routerLink="/products" routerLinkActive="active" class="nav-item">
+        <span class="nav-dot"></span> Products
+      </a>
+      <a routerLink="/categories" routerLinkActive="active" class="nav-item">
+        <span class="nav-dot"></span> Categories
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-name">{{ auth.currentUser()?.name }}</div>
+        <div class="user-email mono">{{ auth.currentUser()?.email }}</div>
+      </div>
+      <button class="btn btn-outline btn-sm btn-block" (click)="logout()">Log out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <router-outlet />
+  </div>
+</div>

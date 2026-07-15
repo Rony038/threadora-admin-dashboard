@@ -1,0 +1,22 @@
+<svg width="460" height="100" viewBox="0 0 460 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Icon mark -->
+  <g>
+    <rect x="6" y="6" width="88" height="88" rx="16" fill="#F0ECE3" stroke="#D9D3C4" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="6" fill="#17181C"/>
+    <circle cx="26" cy="26" r="6" fill="none" stroke="#E5E0D4" stroke-width="2"/>
+    <g stroke="#3355FF" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="30" y1="34" x2="70" y2="34" stroke-dasharray="9 7"/>
+      <line x1="50" y1="34" x2="50" y2="78" stroke-dasharray="9 7"/>
+    </g>
+    <circle cx="50" cy="34" r="3.5" fill="#3355FF"/>
+  </g>
+
+  <!-- Wordmark - ink-colored for use on white/light backgrounds -->
+  <text x="118" y="64" font-family="'Anton', 'Arial Narrow', sans-serif" font-size="46"
+        letter-spacing="1" fill="#17181C">THREADORA</text>
+
+  <!-- BD tag badge -->
+  <rect x="120" y="72" width="46" height="22" rx="3" fill="#3355FF"/>
+  <text x="143" y="87" font-family="'JetBrains Mono', monospace" font-size="13"
+        letter-spacing="1" fill="#F0ECE3" text-anchor="middle">BD</text>
+</svg>

@@ -1,0 +1,215 @@
+<div class="page-header">
+  <div>
+    <div class="eyebrow">CATALOG</div>
+    <h1>{{ isEditMode ? 'Edit product' : 'New product' }}</h1>
+  </div>
+  <a routerLink="/products" class="btn btn-outline btn-sm">&larr; Back to products</a>
+</div>
+
+@if (errorMessage()) {
+  <div class="form-error-banner">{{ errorMessage() }}</div>
+}
+@if (successMessage()) {
+  <div class="form-success-banner">{{ successMessage() }}</div>
+}
+
+@if (loading()) {
+  <div class="state-message">Loading…</div>
+} @else {
+  <!-- ================= Main product details ================= -->
+  <div class="panel">
+    <div class="panel-title">Product details</div>
+    <form [formGroup]="productForm" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field">
+          <label>Name</label>
+          <input type="text" formControlName="name" />
+        </div>
+        <div class="field">
+          <label>Style code (optional)</label>
+          <input type="text" formControlName="styleCode" placeholder="e.g. TSH-SKULL" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select formControlName="categoryId">
+            <option [ngValue]="null">&mdash; None &mdash;</option>
+            @for (cat of categories(); track cat.id) {
+              <option [ngValue]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label>Brand (optional)</label>
+          <input type="text" formControlName="brand" />
+        </div>
+        <div class="field">
+          <label>Base price (৳)</label>
+          <input type="number" formControlName="basePrice" step="0.01" />
+        </div>
+        <div class="field">
+          <label>Discount price (optional)</label>
+          <input type="number" formControlName="discountPrice" step="0.01" />
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="DRAFT">Draft</option>
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea formControlName="description" rows="3"></textarea>
+      </div>
+
+      <!-- Initial variants - only shown while creating a brand new product -->
+      @if (!isEditMode) {
+        <div class="variants-editor">
+          <div class="panel-title">Initial variants (color / size / SKU)</div>
+
+          @for (group of variantsArray.controls; track $index; let i = $index) {
+            <div class="variant-row" [formGroup]="group">
+              <input type="text" formControlName="color" placeholder="Color (optional)" />
+              <input type="text" formControlName="size" placeholder="Size (optional)" />
+              <input type="text" formControlName="sku" placeholder="SKU (required)" />
+              <input type="number" formControlName="priceOverride" placeholder="Price override" step="0.01" />
+              <input type="number" formControlName="initialStock" placeholder="Stock" />
+              <input type="number" formControlName="reorderLevel" placeholder="Reorder at" />
+              <button type="button" class="btn btn-danger btn-sm" (click)="removeVariantRow(i)">&times;</button>
+            </div>
+          }
+
+          <button type="button" class="btn btn-outline btn-sm" (click)="addVariantRow()">
+            + Add another variant
+          </button>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving\u2026' : (isEditMode ? 'Save changes' : 'Create product') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  @if (isEditMode && product(); as p) {
+    <!-- ================= Variants management ================= -->
+    <div class="panel section-spacing">
+      <div class="panel-title">Variants</div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Color</th>
+            <th>Size</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of p.variants; track v.id) {
+            <tr>
+              <td>{{ v.color || '\u2014' }}</td>
+              <td>{{ v.size || '\u2014' }}</td>
+              <td class="mono">{{ v.sku }}</td>
+              <td class="mono">৳{{ v.effectivePrice }}</td>
+              <td>
+                <span class="badge" [class.badge-danger]="v.availableQuantity === 0"
+                      [class.badge-warning]="v.availableQuantity > 0 && v.availableQuantity <= v.reorderLevel"
+                      [class.badge-success]="v.availableQuantity > v.reorderLevel">
+                  {{ v.availableQuantity }} avail. ({{ v.quantity }} total)
+                </span>
+              </td>
+              <td>
+                <span class="badge" [class.badge-success]="v.active" [class.badge-muted]="!v.active">
+                  {{ v.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn btn-outline btn-sm" (click)="openStockAdjust(v)">Adjust stock</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteVariant(v)">Delete</button>
+              </td>
+            </tr>
+            @if (adjustingVariantId() === v.id) {
+              <tr>
+                <td colspan="7">
+                  <form class="stock-adjust-row" [formGroup]="stockAdjustForm" (ngSubmit)="submitStockAdjust()">
+                    <input type="number" formControlName="changeQty" placeholder="+/- quantity" />
+                    <select formControlName="reason">
+                      <option value="RESTOCK">Restock</option>
+                      <option value="ADJUSTMENT">Adjustment</option>
+                      <option value="RETURN">Return</option>
+                    </select>
+                    <input type="text" formControlName="note" placeholder="Note (optional)" class="note-input" />
+                    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                    <button type="button" class="btn btn-outline btn-sm" (click)="adjustingVariantId.set(null)">
+                      Cancel
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+
+      <div class="add-variant-form">
+        <div class="panel-title">Add a new variant</div>
+        <form [formGroup]="newVariantForm" (ngSubmit)="addVariantToProduct()">
+          <div class="variant-row">
+            <input type="text" formControlName="color" placeholder="Color (optional)" />
+            <input type="text" formControlName="size" placeholder="Size (optional)" />
+            <input type="text" formControlName="sku" placeholder="SKU (required)" />
+            <input type="number" formControlName="priceOverride" placeholder="Price override" step="0.01" />
+            <input type="number" formControlName="initialStock" placeholder="Stock" />
+            <input type="number" formControlName="reorderLevel" placeholder="Reorder at" />
+            <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= Images ================= -->
+    <div class="panel section-spacing">
+      <div class="panel-title">Images</div>
+
+      <div class="image-grid">
+        @for (img of p.images; track img.id) {
+          <div class="image-tile">
+            <img [src]="imageUrl(img.imageUrl)" [alt]="p.name" />
+            @if (img.primary) {
+              <span class="badge badge-success primary-tag">Primary</span>
+            }
+            @if (img.variantId) {
+              <span class="badge badge-muted variant-tag">Variant-specific</span>
+            }
+            <button class="btn btn-danger btn-sm" (click)="deleteImage(img.id)">Delete</button>
+          </div>
+        }
+      </div>
+
+      <div class="upload-row">
+        <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected($event)" />
+        <select [(ngModel)]="selectedFileVariantId" [ngModelOptions]="{ standalone: true }">
+          <option [ngValue]="null">General product image</option>
+          @for (v of p.variants; track v.id) {
+            <option [ngValue]="v.id">{{ v.color }} / {{ v.size }} ({{ v.sku }})</option>
+          }
+        </select>
+        <button class="btn btn-outline btn-sm" [disabled]="!selectedFile || uploadingImage()" (click)="uploadImage(false)">
+          {{ uploadingImage() ? 'Uploading\u2026' : 'Upload' }}
+        </button>
+        <button class="btn btn-primary btn-sm" [disabled]="!selectedFile || uploadingImage()" (click)="uploadImage(true)">
+          Upload as primary
+        </button>
+      </div>
+    </div>
+  }
+}

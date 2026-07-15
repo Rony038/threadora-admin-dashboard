@@ -1,0 +1,77 @@
+<div class="page-header">
+  <div>
+    <div class="eyebrow">CATALOG</div>
+    <h1>Products</h1>
+  </div>
+  <a routerLink="/products/new" class="btn btn-primary">+ New product</a>
+</div>
+
+<div class="search-row">
+  <input
+    type="text"
+    placeholder="Search by name or style code…"
+    [(ngModel)]="keyword"
+    (keyup.enter)="onSearch()"
+  />
+  <button class="btn btn-outline btn-sm" (click)="onSearch()">Search</button>
+</div>
+
+@if (loading()) {
+  <div class="state-message">Loading products…</div>
+} @else if (products().length === 0) {
+  <div class="state-message">No products found.</div>
+} @else {
+  <div class="panel">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Variants</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products(); track p.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/products', p.id, 'edit']" class="product-name-link">{{ p.name }}</a>
+              @if (p.styleCode) {
+                <div class="mono style-code">{{ p.styleCode }}</div>
+              }
+            </td>
+            <td>{{ p.categoryName || '\u2014' }}</td>
+            <td class="mono">৳{{ p.discountPrice ?? p.basePrice }}</td>
+            <td class="mono">{{ p.variants.length }}</td>
+            <td>
+              <span class="badge" [class.badge-danger]="p.totalAvailableQuantity === 0"
+                    [class.badge-success]="p.totalAvailableQuantity > 0">
+                {{ p.totalAvailableQuantity }} available
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="statusBadgeClass(p.status)">{{ p.status }}</span>
+            </td>
+            <td class="actions-cell">
+              <a [routerLink]="['/products', p.id, 'edit']" class="btn btn-outline btn-sm">Edit</a>
+              <button class="btn btn-danger btn-sm" (click)="remove(p)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      @for (i of [].constructor(totalPages()); track $index) {
+        <button class="page-btn" [class.active]="page() === $index" (click)="goToPage($index)">
+          {{ $index + 1 }}
+        </button>
+      }
+    </div>
+  }
+}
